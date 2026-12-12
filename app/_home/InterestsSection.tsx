@@ -4,8 +4,8 @@ import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
 import Link from 'next/link'
 import { SITE } from '@/content/site'
-import { SectionLabel, SectionHeading } from '@/components/ui/typography'
-import { MacCard } from '@/components/ui/mac-card'
+import { SectionLabel, SectionHeading } from '@/components/typography'
+import { MacCard } from '@kujoforall/paper-ui'
 
 const ENTRIES = SITE.home.interests.entries
 
@@ -32,10 +32,10 @@ function EntryOutput({ entry }: { entry: Entry }) {
             <div className="flex flex-col gap-0.5 font-mono text-xs">
                 {SITE.home.interests.languages.map(lang => (
                     <span key={lang.label}>
-                        <span className="text-muted-foreground/60 inline-block w-16">{lang.label}</span>
-                        <span className="text-foreground/80">{lang.level}</span>
+                        <span className="text-ink-secondary/60 inline-block w-16">{lang.label}</span>
+                        <span className="text-ink/80">{lang.level}</span>
                         {'note' in lang && (
-                            <span className="text-muted-foreground ml-2 text-xs">{lang.note}</span>
+                            <span className="text-ink-secondary ml-2 text-xs">{lang.note}</span>
                         )}
                     </span>
                 ))}
@@ -45,7 +45,7 @@ function EntryOutput({ entry }: { entry: Entry }) {
 
     if (entry.type === 'music') {
         return (
-            <p className="text-muted-foreground/70 font-mono text-xs">
+            <p className="text-ink-secondary/70 font-mono text-xs">
                 Heavy rotation,{' '}
                 <Link
                     href="/music"
@@ -59,18 +59,18 @@ function EntryOutput({ entry }: { entry: Entry }) {
     }
 
     return (
-        <p className="text-muted-foreground/70 font-mono text-xs">{entry.text}</p>
+        <p className="text-ink-secondary/70 font-mono text-xs">{entry.text}</p>
     )
 }
 
 function BeyondCodeTerminal({ inView }: { inView: boolean }) {
     return (
-        <MacCard title={SITE.home.interests.filename} className="bg-card/40 rounded-xl border shadow-sm">
+        <MacCard title={SITE.home.interests.filename} className="bg-surface-raised/40 rounded-xl border shadow-sm">
             <div className="relative">
                 <svg className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden>
                     <defs>
                         <pattern id="term-dots" width="20" height="20" patternUnits="userSpaceOnUse">
-                            <circle cx="1" cy="1" r="1" className="fill-foreground" opacity="0.07" />
+                            <circle cx="1" cy="1" r="1" className="fill-ink" opacity="0.07" />
                         </pattern>
                     </defs>
                     <rect width="100%" height="100%" fill="url(#term-dots)" />
@@ -94,7 +94,7 @@ function BeyondCodeTerminal({ inView }: { inView: boolean }) {
                                     <span className="text-emerald-500 select-none">$</span>
                                     <span style={{ color: entry.color }}>{entry.cmd}</span>
                                 </div>
-                                <div className="border-foreground/8 border-l pl-4">
+                                <div className="border-ink/8 border-l pl-4">
                                     <EntryOutput entry={entry} />
                                 </div>
                             </motion.div>
@@ -121,8 +121,8 @@ export function InterestsSection() {
     const inView = useInView(ref, { once: true, margin: '-60px' })
 
     return (
-        <section ref={ref} className="border-t py-14 lg:py-20">
-            <div className="mx-auto max-w-6xl px-4 sm:px-6 md:px-8">
+        <section ref={ref} className="py-14 lg:py-20">
+            <div className="page-container">
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
@@ -138,7 +138,7 @@ export function InterestsSection() {
                             </span>
                         ))}
                     </SectionHeading>
-                    <p className="text-muted-foreground mt-3 max-w-lg text-sm sm:text-base">
+                    <p className="text-ink-secondary mt-3 max-w-lg text-sm sm:text-base">
                         {SITE.home.interests.sub}
                     </p>
                 </motion.div>

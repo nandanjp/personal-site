@@ -2,17 +2,8 @@
 
 import { useState } from 'react'
 import { BlogCard } from './BlogCard'
-import {
-    Pagination,
-    PaginationContent,
-    PaginationEllipsis,
-    PaginationItem,
-    PaginationLink,
-    PaginationNext,
-    PaginationPrevious
-} from '@/components/ui/pagination'
-import { EmptyHeading, EmptyBody } from '@/components/ui/typography'
-import { buildPageNumbers } from '@/lib/utils'
+import { BlogIndex } from './BlogIndex'
+import { EmptyState, Pagination } from '@kujoforall/paper-ui'
 import type { BlogPost } from '@/lib/blog'
 
 const PER_PAGE = 5
@@ -23,89 +14,50 @@ interface BlogListProps {
 
 export function BlogList({ posts }: BlogListProps) {
     const [page, setPage] = useState(1)
+    const [topic, setTopic] = useState<string | null>(null)
 
     if (posts.length === 0) {
         return (
-            <div className="text-muted-foreground flex flex-col items-center gap-2 py-16">
-                <EmptyHeading>Nothing here yet.</EmptyHeading>
-                <EmptyBody>Check back soon.</EmptyBody>
-            </div>
+            <EmptyState title="Nothing here yet." description="Check back soon." />
         )
     }
 
-    const totalPages = Math.ceil(posts.length / PER_PAGE)
-    const pagePosts = posts.slice((page - 1) * PER_PAGE, page * PER_PAGE)
+    const shown = topic ? posts.filter(post => post.meta.tags?.includes(topic)) : posts
+    const totalPages = Math.ceil(shown.length / PER_PAGE)
+    const pagePosts = shown.slice((page - 1) * PER_PAGE, page * PER_PAGE)
 
     function goTo(p: number) {
         setPage(Math.max(1, Math.min(totalPages, p)))
         window.scrollTo({ top: 0, behavior: 'smooth' })
     }
 
+    function changeTopic(next: string | null) {
+        setTopic(next)
+        setPage(1)
+    }
+
     return (
-        <div className="flex flex-col gap-8 pb-16">
-            <div className="flex flex-col gap-8">
-                {pagePosts.map((post, i) => (
-                    <BlogCard key={post.slug} post={post} index={i} />
-                ))}
+        <div className="grid grid-cols-1 items-start gap-10 pb-16 lg:grid-cols-[minmax(0,1fr)_20rem]">
+            <div className="flex min-w-0 flex-col gap-8">
+                <div className="flex flex-col gap-8">
+                    {pagePosts.map((post, i) => (
+                        <BlogCard key={post.slug} post={post} index={i} />
+                    ))}
+                </div>
+
+                <Pagination
+                    page={page}
+                    count={totalPages}
+                    onChange={goTo}
+                    label="Blog pages"
+                    className="justify-center sm:justify-end"
+                />
             </div>
 
-            {totalPages > 1 && (
-                <Pagination className="justify-center sm:justify-end">
-                    <PaginationContent>
-                        <PaginationItem>
-                            <PaginationPrevious
-                                href="#"
-                                onClick={e => {
-                                    e.preventDefault()
-                                    goTo(page - 1)
-                                }}
-                                className={
-                                    page === 1
-                                        ? 'pointer-events-none opacity-40'
-                                        : ''
-                                }
-                            />
-                        </PaginationItem>
-
-                        {buildPageNumbers(page, totalPages).map((n, i) =>
-                            n === 'ellipsis' ? (
-                                <PaginationItem key={`e-${i}`}>
-                                    <PaginationEllipsis />
-                                </PaginationItem>
-                            ) : (
-                                <PaginationItem key={n}>
-                                    <PaginationLink
-                                        href="#"
-                                        isActive={n === page}
-                                        onClick={e => {
-                                            e.preventDefault()
-                                            goTo(n)
-                                        }}
-                                    >
-                                        {n}
-                                    </PaginationLink>
-                                </PaginationItem>
-                            )
-                        )}
-
-                        <PaginationItem>
-                            <PaginationNext
-                                href="#"
-                                onClick={e => {
-                                    e.preventDefault()
-                                    goTo(page + 1)
-                                }}
-                                className={
-                                    page === totalPages
-                                        ? 'pointer-events-none opacity-40'
-                                        : ''
-                                }
-                            />
-                        </PaginationItem>
-                    </PaginationContent>
-                </Pagination>
-            )}
+            {/* Above the posts on small screens, pinned beside them on wide ones. */}
+            <aside className="order-first lg:sticky lg:top-20 lg:order-none">
+                <BlogIndex posts={posts} topic={topic} onTopicChange={changeTopic} />
+            </aside>
         </div>
     )
 }
-

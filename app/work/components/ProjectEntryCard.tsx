@@ -6,7 +6,7 @@ import { ExternalLink } from 'lucide-react'
 import { SITE } from '@/content/site'
 import { EntryBullets } from './EntryBullets'
 import { AccentStyling } from '../shared/styles-config'
-import { CardHeading, MonoText } from '@/components/ui/typography'
+import { CardHeading, MonoText } from '@/components/typography'
 import type { CSSProperties } from 'react'
 
 type ProjectEntry = (typeof SITE.work.projects)[number]
@@ -44,7 +44,7 @@ export function ProjectEntryCard({
                     onClick={e => e.stopPropagation()}
                     className="group/link inline-flex items-center gap-1.5 transition-colors hover:text-violet-500 dark:hover:text-violet-400"
                 >
-                    <CardHeading className="text-xl text-foreground sm:text-2xl">
+                    <CardHeading className="text-xl text-ink sm:text-2xl">
                         {entry.name}
                     </CardHeading>
                     <ExternalLink className="size-3.5 shrink-0 opacity-0 transition-opacity group-hover/link:opacity-60" />

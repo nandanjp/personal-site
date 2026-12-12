@@ -5,7 +5,7 @@ import { motion, useInView } from 'framer-motion'
 import { SITE } from '@/content/site'
 import { EntryBullets } from './EntryBullets'
 import { AccentStyling } from '../shared/styles-config'
-import { BodyText, CardHeading, MonoText } from '@/components/ui/typography'
+import { BodyText, CardHeading, MonoText } from '@/components/typography'
 import type { CSSProperties } from 'react'
 
 type WorkEntry = (typeof SITE.work.entries)[number]
@@ -38,7 +38,7 @@ export function WorkEntryCard({
             >
                 <div className="flex items-start justify-between gap-3">
                     <div>
-                        <CardHeading className="text-xl text-foreground sm:text-2xl">
+                        <CardHeading className="text-xl text-ink sm:text-2xl">
                             {entry.company}
                         </CardHeading>
                         <BodyText className="font-hand mt-0.5">

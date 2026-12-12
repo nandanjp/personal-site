@@ -1,24 +1,10 @@
 import type { NextConfig } from "next";
 
+// Images are plain <img> elements (paper-ui's Image) pointed at Netlify's Image
+// CDN by lib/netlify-image-loader.ts, so next/image needs no configuration here.
+// The hosts that CDN may fetch from are listed under [images] in netlify.toml.
 const nextConfig: NextConfig = {
   skipTrailingSlashRedirect: true,
-  images: {
-    ...(process.env.NETLIFY && {
-      loader: "custom",
-      loaderFile: "./lib/netlify-image-loader.ts",
-    }),
-    // Must stay in step with remote_images in netlify.toml.
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "personal-api.nandan-hl.dev",
-      },
-      {
-        protocol: "https",
-        hostname: "avatars.githubusercontent.com",
-      },
-    ],
-  },
 };
 
 export default nextConfig;

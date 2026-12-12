@@ -1,26 +1,35 @@
 ---
 name: music-page
-description: Music page structure and component decisions — ArtistLeaderboard replaced ArtistExplorer
+description: Music page structure — artist lists on the left, one track list with an artist filter, list/covers toggle and previews
 metadata:
   type: project
 ---
 
-## Current structure
+`MusicContent` is two columns on wide screens, stacked below `lg`:
 
-`MusicContent` renders three sections in order:
-1. `AlbumScene` — horizontal scroll of unique album covers
-2. `ArtistLeaderboard` — top 5 artists by track count in a MacCard
-3. `TrackGrid` — paginated track list (8 per page)
+1. Left: "most on the list", a `RankedList` of the five artists with the most
+   tracks (each row opens Spotify), then "all artists", A to Z with a track
+   count. Clicking a name narrows the track list to that artist; the arrow at
+   the end of the row opens Spotify.
+2. Right: a summary line ("25 tracks · 14 artists · 1h 36m", or the filter in
+   effect), then the track list as `TrackList` (a `RankedList`) or `CoverGrid`,
+   paginated at 25.
 
-## ArtistLeaderboard
+Each track has a play button for a 30-second preview. `usePreview` owns one
+audio element, so only one clip plays at a time.
 
-Replaced the old `ArtistExplorer` SVG graph. Derives top 5 artists client-side from the tracks array already in memory — no extra fetch. Each row: rank · 36px album art (`w=36, q=45`) · artist name · track count. Wrapped in `MacCard title="top-artists.txt"` for UI consistency.
+Nothing is wrapped in a `MacCard`; the lists sit on the page under their labels.
 
-**Why:** The SVG graph was too complex to build and maintain. The leaderboard shows the same insight (most-listened artists) in a fraction of the code.
+**Why one list with two views:** nearly every track is on its own album, so a separate
+album strip above the track list showed the same covers twice.
 
-## Removed files
+**Only artists with a Spotify page are listed** (`listedArtists`): the owner
+supplies ids for the artists the list is about and none for featured guests.
+The ids live in `../personal-api/scripts/artist-spotify-ids.json`.
 
-- `app/music/components/ArtistExplorer.tsx` — replaced by ArtistLeaderboard
-- `hooks/use-music.ts`, `hooks/use-photos.ts`, `hooks/use-github.ts` — superseded by async server component pattern
-- `components/ui/aspect-ratio.tsx`, `components/ui/progress.tsx` — unused Radix wrappers
-- `hooks/` folder — deleted entirely after emptying
+**Artist pictures and links come from the API's `artist_details`**, with
+fallbacks in `rankArtists` (`music-stats.ts`): the album cover for a missing
+picture, a Spotify search for a missing link. See [[personal-api-changes]].
+
+`AlbumArt` handles a track with no cover (the API sends an empty URL) by drawing
+the kit's empty tile.

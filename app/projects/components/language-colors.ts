@@ -11,7 +11,10 @@ export const LANGUAGE_COLORS: Record<string, string> = {
     HTML: '#e34c26',
     Shell: '#89e051',
     Ruby: '#701516',
-    Lua: '#000080',
+    Lua: '#6e7fd6',
+    MDX: '#fcb32c',
+    Dockerfile: '#384d54',
+    Makefile: '#427819',
     Kotlin: '#A97BFF',
     Swift: '#F05138'
 }

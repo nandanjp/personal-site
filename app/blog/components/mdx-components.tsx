@@ -24,7 +24,7 @@ export const mdxComponents = {
     h2: ({ className, ...props }: HeadingProps) => (
         <h2
             className={cn(
-                'border-border mt-10 mb-4 scroll-m-20 border-b pb-2 font-hand text-2xl font-semibold tracking-tight',
+                'border-hairline mt-10 mb-4 scroll-m-20 border-b pb-2 font-hand text-2xl font-semibold tracking-tight',
                 className
             )}
             {...props}
@@ -60,7 +60,7 @@ export const mdxComponents = {
             <a
                 href={href}
                 className={cn(
-                    'decoration-primary/40 hover:decoration-primary font-medium underline underline-offset-4 transition-[text-decoration-color] duration-150',
+                    'decoration-accent/40 hover:decoration-accent font-medium underline underline-offset-4 transition-[text-decoration-color] duration-150',
                     className
                 )}
                 {...(external
@@ -92,7 +92,7 @@ export const mdxComponents = {
     blockquote: ({ className, ...props }: ComponentPropsWithoutRef<'blockquote'>) => (
         <blockquote
             className={cn(
-                'border-primary bg-primary/5 text-muted-foreground my-6 rounded-r-lg border-l-4 py-3 pr-4 pl-5 [&>p]:mb-0',
+                'border-accent bg-accent/5 text-ink-secondary my-6 rounded-r-lg border-l-4 py-3 pr-4 pl-5 [&>p]:mb-0',
                 className
             )}
             {...props}
@@ -108,7 +108,7 @@ export const mdxComponents = {
         <li className={cn('leading-7', className)} {...props} />
     ),
     hr: ({ className, ...props }: ComponentPropsWithoutRef<'hr'>) => (
-        <hr className={cn('border-border my-10', className)} {...props} />
+        <hr className={cn('border-hairline my-10', className)} {...props} />
     ),
     pre: ({
         className,
@@ -130,7 +130,7 @@ export const mdxComponents = {
         return (
             <code
                 className={cn(
-                    'border-border bg-muted rounded-md border px-[0.35em] py-[0.15em] font-mono text-[0.85em]',
+                    'border-hairline bg-surface-sunken rounded-md border px-[0.35em] py-[0.15em] font-mono text-[0.85em]',
                     className
                 )}
                 {...props}
@@ -141,17 +141,17 @@ export const mdxComponents = {
         <MdxImage src={src} alt={alt} className={className} />
     ),
     table: ({ className, ...props }: ComponentPropsWithoutRef<'table'>) => (
-        <div className="border-border my-6 w-full overflow-auto rounded-xl border">
+        <div className="border-hairline my-6 w-full overflow-auto rounded-xl border">
             <table className={cn('w-full border-collapse text-sm', className)} {...props} />
         </div>
     ),
     thead: ({ className, ...props }: ComponentPropsWithoutRef<'thead'>) => (
-        <thead className={cn('bg-muted/60', className)} {...props} />
+        <thead className={cn('bg-surface-sunken/60', className)} {...props} />
     ),
     th: ({ className, ...props }: ComponentPropsWithoutRef<'th'>) => (
         <th
             className={cn(
-                'border-border text-muted-foreground border-b px-4 py-2.5 text-left text-xs font-semibold tracking-wider uppercase',
+                'border-hairline text-ink-secondary border-b px-4 py-2.5 text-left text-xs font-semibold tracking-wider uppercase',
                 className
             )}
             {...props}
@@ -160,7 +160,7 @@ export const mdxComponents = {
     td: ({ className, ...props }: ComponentPropsWithoutRef<'td'>) => (
         <td
             className={cn(
-                'border-border border-b px-4 py-3 last:border-0 [tr:last-child>&]:border-0',
+                'border-hairline border-b px-4 py-3 last:border-0 [tr:last-child>&]:border-0',
                 className
             )}
             {...props}

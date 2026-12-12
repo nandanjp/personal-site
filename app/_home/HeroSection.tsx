@@ -1,13 +1,12 @@
 'use client'
 
 import Link from 'next/link'
-import { BlurImage } from '@/components/ui/blur-image'
-import { MacCard } from '@/components/ui/mac-card'
+import { Image } from '@kujoforall/paper-ui'
 import { netlifyImageSrc, netlifyThumbnailSrc } from '@/lib/netlify-image-loader'
 import { motion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 import { Icon } from '@/components/Icon'
-import { buttonVariants } from '@/components/ui/button'
+import { buttonVariants } from '@kujoforall/paper-ui'
 import { SITE } from '@/content/site'
 import { cn } from '@/lib/utils'
 
@@ -33,7 +32,7 @@ export function HeroSection() {
 
     return (
         <section className="relative flex items-center">
-            <div className="mx-auto grid w-full max-w-xl grid-cols-1 items-center gap-4 px-4 py-10 sm:px-6 md:max-w-6xl md:grid-cols-2 md:gap-6 md:px-8 lg:py-14">
+            <div className="page-container grid max-md:max-w-xl grid-cols-1 items-center gap-4 py-10 md:grid-cols-2 md:gap-6 lg:py-14">
                 {/* Content */}
                 <motion.div
                     variants={container}
@@ -44,7 +43,7 @@ export function HeroSection() {
                     <motion.p
                         aria-hidden="true"
                         variants={item}
-                        className="text-muted-foreground font-mono text-xs tracking-[0.22em] uppercase"
+                        className="text-ink-secondary font-mono text-xs tracking-[0.22em] uppercase"
                     >
                         {SITE.home.hero.label}
                     </motion.p>
@@ -62,35 +61,35 @@ export function HeroSection() {
 
                     <motion.div variants={item} className="flex items-center gap-2">
                         <span className="size-1.5 shrink-0 animate-pulse rounded-full bg-emerald-400" />
-                        <span className="text-muted-foreground font-mono text-xs tracking-[0.18em] uppercase">
+                        <span className="text-ink-secondary font-mono text-xs tracking-[0.18em] uppercase">
                             {SITE.home.hero.status}
                         </span>
                     </motion.div>
 
                     <motion.p
                         variants={item}
-                        className="text-muted-foreground text-base leading-relaxed sm:text-lg"
+                        className="text-ink-secondary text-base leading-relaxed sm:text-lg"
                     >
                         {SITE.home.hero.tagline}
                     </motion.p>
 
                     <motion.div
                         variants={item}
-                        className="bg-muted/60 flex w-fit items-center gap-2 rounded-md border px-3 py-2 font-mono text-xs"
+                        className="bg-surface-sunken/60 flex w-fit items-center gap-2 rounded-md border px-3 py-2 font-mono text-xs"
                     >
-                        <span className="text-primary/60">~/</span>
-                        <span className="text-muted-foreground">building</span>
-                        <span className="text-primary font-medium">{SITE.home.hero.building.project1}</span>
-                        <span className="text-muted-foreground/30">+</span>
-                        <span className="text-primary font-medium">{SITE.home.hero.building.project2}</span>
+                        <span className="text-accent/60">~/</span>
+                        <span className="text-ink-secondary">building</span>
+                        <span className="text-accent font-medium">{SITE.home.hero.building.project1}</span>
+                        <span className="text-ink-secondary/30">+</span>
+                        <span className="text-accent font-medium">{SITE.home.hero.building.project2}</span>
                     </motion.div>
 
                     <motion.div variants={item} className="flex flex-wrap gap-3">
-                        <Link href="/projects" className={buttonVariants({ size: 'default' })}>
+                        <Link href="/projects" className={buttonVariants({ variant: 'primary' })}>
                             {SITE.home.hero.cta.primary}
                             <ArrowRight className="ml-1.5 size-3.5" />
                         </Link>
-                        <Link href="/blog" className={buttonVariants({ variant: 'outline', size: 'default' })}>
+                        <Link href="/blog" className={buttonVariants({ variant: 'secondary' })}>
                             {SITE.home.hero.cta.secondary}
                         </Link>
                     </motion.div>
@@ -101,39 +100,35 @@ export function HeroSection() {
                             target="_blank"
                             rel="noopener noreferrer"
                             className={cn(
-                                'text-muted-foreground flex items-center gap-1.5 font-mono text-xs',
-                                'hover:text-foreground transition-colors'
+                                'text-ink-secondary flex items-center gap-1.5 font-mono text-xs',
+                                'hover:text-ink transition-colors'
                             )}
                         >
                             <Icon.GitHub className="size-3.5 shrink-0" />
                             {SITE.identity.github}
                         </a>
-                        <span className="text-border text-xs">·</span>
+                        <span className="text-hairline text-xs">·</span>
                         <a
                             href={`mailto:${SITE.identity.email}`}
-                            className="text-muted-foreground hover:text-foreground font-mono text-xs transition-colors"
+                            className="text-ink-secondary hover:text-ink font-mono text-xs transition-colors"
                         >
                             {SITE.identity.email}
                         </a>
                     </motion.div>
                 </motion.div>
 
-                {/* Profile image card */}
-                <MacCard title="profile.jpg" className="bg-card/40 mx-auto w-full max-w-md rounded-xl border shadow-sm">
-                    <div className="bg-muted/20 relative aspect-square">
-                        {profileImageUrl && (
-                            <BlurImage
-                                src={netlifyImageSrc(profileImageUrl, 600, 75)}
-                                thumbnailSrc={netlifyThumbnailSrc(profileImageUrl)}
-                                alt="Nandan Patel"
-                                fill
-                                loading="eager"
-                                fetchPriority="high"
-                                className="object-cover object-center"
-                            />
-                        )}
-                    </div>
-                </MacCard>
+                {/* Profile image */}
+                {profileImageUrl && (
+                    <Image
+                        src={netlifyImageSrc(profileImageUrl, 600, 75)}
+                        placeholder={netlifyThumbnailSrc(profileImageUrl)}
+                        alt="Nandan Patel"
+                        ratio="square"
+                        loading="eager"
+                        fetchPriority="high"
+                        className="rounded-surface mx-auto w-full max-w-md"
+                    />
+                )}
             </div>
         </section>
     )

@@ -1,132 +1,137 @@
 'use client'
 
-import { useState, useEffect, useTransition } from 'react'
+import { useState } from 'react'
+import { flushSync } from 'react-dom'
 import { useQuery } from '@tanstack/react-query'
-import { netlifyImageSrc } from '@/lib/netlify-image-loader'
-import { Skeleton } from '@/components/ui/skeleton'
-import { MonoText } from '@/components/ui/typography'
-import { EmptyHeading, EmptyBody } from '@/components/ui/typography'
-import { cn } from '@/lib/utils'
-import { PhotoGrid } from './PhotoGrid'
-import { PhotoLightbox } from './PhotoLightbox'
-import { api } from '@/lib/api'
-import type { Photo } from '@/lib/api'
+import {
+    EmptyState,
+    ErrorState,
+    Image,
+    ImageCard,
+    ImageViewer,
+    Skeleton
+} from '@kujoforall/paper-ui'
+import { netlifyImageSrc, netlifyThumbnailSrc } from '@/lib/netlify-image-loader'
+import { MonoText } from '@/components/typography'
+import { api, type Photo } from '@/lib/api'
 
-const SKELETON_STRIP_THEMES = [
-    'bg-sky-100/80 dark:bg-sky-950/40',
-    'bg-violet-100/80 dark:bg-violet-950/40',
-    'bg-emerald-100/80 dark:bg-emerald-950/40',
-    'bg-rose-100/80 dark:bg-rose-950/40',
-    'bg-amber-100/80 dark:bg-amber-950/40',
-    'bg-teal-100/80 dark:bg-teal-950/40'
-]
+// Every photo gets the same portrait crop, so the grid stays even.
+const GRID = 'grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4'
+const FRAME_ASPECT = 2 / 3
+// Longest wait before a frame's entrance, so a long sheet does not trickle in.
+const MAX_STAGGER = 12
 
-function PhotoCardSkeleton({ stripTheme }: { stripTheme: string }) {
-    return (
-        <div className="w-full max-w-70 overflow-hidden rounded-[3px] bg-white shadow-[0_3px_14px_rgba(0,0,0,0.13)] dark:bg-zinc-900 dark:shadow-[0_3px_14px_rgba(0,0,0,0.45)]">
-            <div className="p-2 pb-1.5">
-                <Skeleton className="aspect-square w-full rounded-[1px]" />
-            </div>
-            <div className={cn('h-8', stripTheme)} />
-        </div>
-    )
+// The grid draws from the API's 400px copy where there is one, so Netlify's CDN
+// resizes a small file. Without one it falls back to the display copy.
+const gridSrc = (photo: Photo) => netlifyImageSrc(photo.thumb_url ?? photo.url, 480, 60)
+
+// Runs a state change as a view transition where the browser has them, so the
+// viewer grows out of the pressed frame and shrinks back into it.
+function withTransition(update: () => void) {
+    if (typeof document.startViewTransition !== 'function') return update()
+    document.startViewTransition(() => flushSync(update))
 }
 
 function PhotoGallerySkeleton() {
     return (
-        <div className="grid grid-cols-2 justify-items-center gap-6 md:grid-cols-3 lg:gap-8">
-            {/* Collage cluster placeholder — spans 2 cols like the real thing */}
-            <div className="col-span-2 flex w-full items-end justify-center gap-0 pt-6 pb-4">
-                {['-9deg', '2deg', '10deg'].map((rotate, i) => (
-                    <div
-                        key={i}
-                        style={{ rotate, zIndex: i === 1 ? 3 : i === 0 ? 1 : 2, width: '36%', flexShrink: 0, marginLeft: i > 0 ? '-2.75rem' : undefined }}
-                        className="overflow-hidden rounded-[3px] bg-white shadow-[0_4px_18px_rgba(0,0,0,0.15)] dark:bg-zinc-900"
-                    >
-                        <div className="p-2 pb-1.5">
-                            <Skeleton className="aspect-square w-full rounded-[1px]" />
-                        </div>
-                        <div className={cn('h-8', SKELETON_STRIP_THEMES[i % SKELETON_STRIP_THEMES.length])} />
-                    </div>
-                ))}
-            </div>
-            {/* Grid cards */}
-            {Array.from({ length: 6 }).map((_, i) => (
-                <PhotoCardSkeleton key={i} stripTheme={SKELETON_STRIP_THEMES[(i + 3) % SKELETON_STRIP_THEMES.length]} />
+        <div className={GRID} aria-hidden="true">
+            {Array.from({ length: 8 }, (_, tile) => (
+                <Skeleton key={tile} className="rounded-overlay aspect-2/3 w-full" />
             ))}
         </div>
     )
 }
 
 export function PhotoGallery() {
-    const [mounted, setMounted] = useState(false)
-    const [, startTransition] = useTransition()
-    useEffect(() => { startTransition(() => setMounted(true)) }, [])
-
     const { data, isPending, isError } = useQuery({
         queryKey: ['photos'],
         queryFn: () => api.photos.list(),
         refetchOnWindowFocus: false
     })
-    const [lightboxPhoto, setLightboxPhoto] = useState<Photo | null>(null)
+    const [openKey, setOpenKey] = useState<string | null>(null)
+    // The frame the viewer grows out of and shrinks back into. Only one element
+    // may hold the transition name at a time, so only this frame carries it.
+    // (The kit's useActiveItem does the same job but cannot be prerendered.)
+    const [activeKey, setActiveKey] = useState<string | null>(null)
 
-    if (!mounted || isPending) return <PhotoGallerySkeleton />
+    if (isPending) return <PhotoGallerySkeleton />
 
-    const photos = data?.photos ?? []
-
+    // Distinct from the empty state below: a failed request is not an empty
+    // gallery, and saying so would hide an outage.
     if (isError) {
-        return (
-            <div className="flex flex-col items-center gap-2 py-16">
-                <EmptyHeading>Couldn&apos;t load photos.</EmptyHeading>
-                <EmptyBody>Try again shortly.</EmptyBody>
-            </div>
-        )
+        return <ErrorState title="Couldn't load photos." description="Try again shortly." />
     }
 
+    const photos = data.photos
     if (photos.length === 0) {
-        return (
-            <div className="flex flex-col items-center gap-2 py-16">
-                <EmptyHeading>No photos yet.</EmptyHeading>
-                <EmptyBody>Check back soon.</EmptyBody>
-            </div>
-        )
+        return <EmptyState title="No photos yet." description="Check back soon." />
     }
 
-    const currentIndex = lightboxPhoto
-        ? photos.findIndex(photo => photo.key === lightboxPhoto.key)
-        : -1
+    const viewerItems = photos.map((photo, photoIndex) => ({
+        id: photo.key,
+        src: netlifyImageSrc(photo.url, 1600, 80),
+        // The grid's own picture, so it is already in the cache.
+        placeholder: gridSrc(photo),
+        alt: `Photo ${photoIndex + 1} of ${photos.length}`,
+        // An API that predates dimensions sends none; assume the grid's crop.
+        aspect: photo.width && photo.height ? photo.width / photo.height : FRAME_ASPECT
+    }))
 
-    function prefetchPhoto(url: string) {
-        const img = new window.Image()
-        img.src = netlifyImageSrc(url, 600, 60)
-    }
-
-    function handlePrev() {
-        if (currentIndex > 0) {
-            setLightboxPhoto(photos[currentIndex - 1])
-            if (currentIndex - 2 >= 0) prefetchPhoto(photos[currentIndex - 2].url)
-        }
-    }
-
-    function handleNext() {
-        if (currentIndex < photos.length - 1) {
-            setLightboxPhoto(photos[currentIndex + 1])
-            if (currentIndex + 2 < photos.length) prefetchPhoto(photos[currentIndex + 2].url)
-        }
+    function open(key: string) {
+        setActiveKey(key)
+        withTransition(() => setOpenKey(key))
     }
 
     return (
         <>
-            <MonoText className="mb-6 block">{photos.length} photos</MonoText>
-            <PhotoGrid photos={photos} onPhotoClick={setLightboxPhoto} />
-            {lightboxPhoto && (
-                <PhotoLightbox
-                    photo={lightboxPhoto}
-                    total={photos.length}
-                    currentIndex={currentIndex}
-                    onClose={() => setLightboxPhoto(null)}
-                    onPrev={handlePrev}
-                    onNext={handleNext}
+            <MonoText className="mb-6 block">
+                {photos.length} {photos.length === 1 ? 'photo' : 'photos'}
+            </MonoText>
+
+            <ul className={GRID}>
+                {photos.map((photo, photoIndex) => (
+                    <li
+                        key={photo.key}
+                        style={{ animationDelay: `${Math.min(photoIndex, MAX_STAGGER) * 45}ms` }}
+                        className="animate-[frame-in_0.5s_cubic-bezier(0.22,1,0.36,1)_both] motion-reduce:animate-none"
+                    >
+                        <ImageCard
+                            style={{
+                                viewTransitionName: activeKey === photo.key && !openKey ? 'shared' : undefined
+                            }}
+                        >
+                            <button
+                                type="button"
+                                onClick={() => open(photo.key)}
+                                aria-label={`Open photo ${photoIndex + 1} of ${photos.length}`}
+                                className="block w-full cursor-zoom-in"
+                            >
+                                <Image
+                                    src={gridSrc(photo)}
+                                    placeholder={netlifyThumbnailSrc(photo.thumb_url ?? photo.url)}
+                                    alt=""
+                                    aspect={FRAME_ASPECT}
+                                    loading={photoIndex < 8 ? 'eager' : 'lazy'}
+                                    draggable={false}
+                                />
+                            </button>
+                        </ImageCard>
+                    </li>
+                ))}
+            </ul>
+
+            {openKey && (
+                <ImageViewer
+                    items={viewerItems}
+                    id={openKey}
+                    onShow={key => {
+                        // Follow the viewer, so closing shrinks into the frame now showing.
+                        setActiveKey(key)
+                        setOpenKey(key)
+                    }}
+                    onClose={() => withTransition(() => setOpenKey(null))}
+                    title="Photos"
+                    transitionName="shared"
                 />
             )}
         </>

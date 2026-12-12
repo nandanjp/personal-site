@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { getAllPosts } from '@/lib/blog'
-import { PageHeading, SectionLabel, BodyText } from '@/components/ui/typography'
+import { PageHeading, SectionLabel, BodyText } from '@/components/typography'
+import { SectionBreak } from '@/components/SectionBreak'
 import { BlogList } from './components/BlogList'
 
 export const metadata: Metadata = {
@@ -13,8 +14,8 @@ export default async function BlogPage() {
     const posts = await getAllPosts()
 
     return (
-        <div className="mx-auto w-full max-w-3xl px-4 sm:px-6 md:px-8">
-            <section className="mb-10 border-b pt-16 pb-10">
+        <div className="page-container">
+            <section className="pt-16 pb-10">
                 <SectionLabel className="mb-4">[blog] — thoughts &amp; writing</SectionLabel>
                 <PageHeading className="mb-3">
                     Writing.
@@ -26,6 +27,7 @@ export default async function BlogPage() {
                     enough to write down.
                 </BodyText>
             </section>
+            <SectionBreak className="mb-10" />
             <BlogList posts={posts} />
         </div>
     )

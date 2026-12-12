@@ -1,5 +1,5 @@
-import { BlurImage } from '@/components/ui/blur-image'
-import { MonoText } from '@/components/ui/typography'
+import { Image } from '@kujoforall/paper-ui'
+import { MonoText } from '@/components/typography'
 
 interface MdxImageProps {
     src?: string
@@ -12,13 +12,12 @@ export function MdxImage({ src, alt }: MdxImageProps) {
 
     return (
         <figure className="not-prose my-8">
-            <div className="border-border bg-muted relative overflow-hidden rounded-xl border">
-                <BlurImage
+            <div className="border-hairline bg-surface-sunken relative overflow-hidden rounded-xl border">
+                <Image
                     src={src}
                     alt={alt ?? ''}
-                    width={800}
-                    height={450}
-                    className="block w-full object-cover"
+                    ratio="wide"
+                    className="w-full"
                     loading="lazy"
                 />
             </div>

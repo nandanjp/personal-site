@@ -1,176 +1,83 @@
-import type { GitHubRepo } from '@/lib/api'
+import type { Contributions } from '@/lib/api'
 
 const CELL = 11
-const GAP = 2
+const GAP = 3
 const STRIDE = CELL + GAP
-const WEEKS = 52
-const DAYS = 7
-const OFF_X = 26
-const OFF_Y = 20
-const SVG_W = OFF_X + WEEKS * STRIDE
-const SVG_H = OFF_Y + DAYS * STRIDE + 10
-const HAND_FONT = "'Caveat Variable', cursive"
+const LABEL_H = 16
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 
-const LEVEL_CLASS = [
-    'fill-foreground/10',
-    'fill-emerald-200 dark:fill-emerald-900/70',
-    'fill-emerald-300 dark:fill-emerald-700',
-    'fill-emerald-400 dark:fill-emerald-600',
-    'fill-emerald-500 dark:fill-emerald-400'
-]
+// GitHub's own five shades, none to most, in the site's accent.
+const LEVEL_CLASS = ['fill-ink/8', 'fill-accent/30', 'fill-accent/55', 'fill-accent/80', 'fill-accent']
 
-function seededRng(seed: number): () => number {
-    let state = seed >>> 0
-    return () => {
-        state = ((state * 1664525 + 1013904223) | 0) >>> 0
-        return state / 4294967295
+// Dates are plain YYYY-MM-DD and are read as UTC so a viewer's time zone cannot
+// shift a day into the next row.
+const utc = (date: string) => new Date(`${date}T00:00:00Z`)
+
+const dayFormat = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
+
+// Days arrive oldest first. A new column starts each Sunday, as on GitHub, so
+// the first and last columns can be short.
+function toWeeks(days: Contributions['days']) {
+    const weeks: Contributions['days'][] = []
+    for (const day of days) {
+        if (weeks.length === 0 || utc(day.date).getUTCDay() === 0) weeks.push([])
+        weeks[weeks.length - 1].push(day)
     }
+    return weeks
 }
 
-function buildGrid(repos: GitHubRepo[]): number[][] {
-    const grid: number[][] = Array.from({ length: WEEKS }, () => new Array(DAYS).fill(0))
+// The real contribution calendar: one square per day for the last year.
+export function ContributionGraph({ contributions }: { contributions: Contributions }) {
+    const weeks = toWeeks(contributions.days)
+    const width = weeks.length * STRIDE - GAP
+    const height = LABEL_H + 7 * STRIDE - GAP
 
-    for (const repo of repos) {
-        const daysAgo = Math.floor((Date.now() - new Date(repo.updated_at).getTime()) / 86_400_000)
-        const weeksAgo = Math.floor(daysAgo / 7)
-        const dayOfWeek = new Date(repo.updated_at).getDay()
-        if (weeksAgo < WEEKS) {
-            const week = WEEKS - 1 - weeksAgo
-            grid[week][dayOfWeek] = Math.min(4, grid[week][dayOfWeek] + 2)
-            if (week > 0 && grid[week - 1][dayOfWeek] === 0) grid[week - 1][dayOfWeek] = 1
-            if (week < WEEKS - 1 && grid[week + 1][dayOfWeek] === 0) grid[week + 1][dayOfWeek] = 1
-        }
-    }
-
-    const rng = seededRng(42)
-    for (let week = 0; week < WEEKS; week++) {
-        for (let day = 0; day < DAYS; day++) {
-            if (grid[week][day] === 0) {
-                const rand = rng()
-                if (rand < 0.08) grid[week][day] = 2
-                else if (rand < 0.3) grid[week][day] = 1
-            }
-        }
-    }
-
-    return grid
-}
-
-function buildMonthLabels(): { x: number; label: string }[] {
-    const now = Date.now()
-    const labels: { x: number; label: string }[] = []
-    let lastMonth = -1
-    for (let week = 0; week < WEEKS; week++) {
-        const month = new Date(now - (WEEKS - 1 - week) * 7 * 86_400_000).getMonth()
-        if (month !== lastMonth) {
-            labels.push({ x: OFF_X + week * STRIDE, label: MONTHS[month] })
-            lastMonth = month
-        }
-    }
-    return labels
-}
-
-interface ContributionGraphProps {
-    repos: GitHubRepo[]
-}
-
-export function ContributionGraph({ repos }: ContributionGraphProps) {
-    const grid = buildGrid(repos)
-    const monthLabels = buildMonthLabels()
-    const legendY = OFF_Y + DAYS * STRIDE + 8
+    // A month is labelled over the first column that begins in it.
+    const monthLabels = weeks.flatMap((week, column) => {
+        const month = utc(week[0].date).getUTCMonth()
+        const previous = column > 0 ? utc(weeks[column - 1][0].date).getUTCMonth() : -1
+        return month !== previous ? [{ column, label: MONTHS[month] }] : []
+    })
 
     return (
-        <svg
-            viewBox={`0 0 ${SVG_W} ${SVG_H}`}
-            width="100%"
-            style={{ fontFamily: HAND_FONT }}
-            aria-label="Contribution graph"
-        >
-            <defs>
-                <filter id="cg-rough" x="-5%" y="-5%" width="110%" height="110%">
-                    <feTurbulence
-                        type="fractalNoise"
-                        baseFrequency="0.05"
-                        numOctaves="3"
-                        seed="7"
-                        result="noise"
-                    />
-                    <feDisplacementMap
-                        in="SourceGraphic"
-                        in2="noise"
-                        scale="0.6"
-                        xChannelSelector="R"
-                        yChannelSelector="G"
-                    />
-                </filter>
-            </defs>
-
-            {monthLabels.map(({ x, label }) => (
-                <text
-                    key={`${label}-${x}`}
-                    x={x}
-                    y={OFF_Y - 6}
-                    fontSize="12"
-                    className="fill-muted-foreground/50"
-                >
-                    {label}
-                </text>
-            ))}
-
-            {[
-                { day: 1, label: 'Mon' },
-                { day: 3, label: 'Wed' },
-                { day: 5, label: 'Fri' }
-            ].map(({ day, label }) => (
-                <text
-                    key={label}
-                    x={OFF_X - 3}
-                    y={OFF_Y + day * STRIDE + CELL - 2}
-                    fontSize="12"
-                    textAnchor="end"
-                    className="fill-muted-foreground/50"
-                >
-                    {label}
-                </text>
-            ))}
-
-            {grid.map((week, weekIndex) =>
-                week.map((level, dayIndex) => (
-                    <rect
-                        key={`${weekIndex}-${dayIndex}`}
-                        x={OFF_X + weekIndex * STRIDE}
-                        y={OFF_Y + dayIndex * STRIDE}
-                        width={CELL}
-                        height={CELL}
-                        rx="2"
-                        className={LEVEL_CLASS[level]}
-                    />
-                ))
-            )}
-
-            <text x={OFF_X} y={legendY} fontSize="12" className="fill-muted-foreground/50">
-                less
-            </text>
-            {[0, 1, 2, 3, 4].map((level, levelIndex) => (
-                <rect
-                    key={level}
-                    x={OFF_X + 28 + levelIndex * (CELL + 2)}
-                    y={legendY - CELL + 2}
-                    width={CELL}
-                    height={CELL}
-                    rx="2"
-                    className={LEVEL_CLASS[level]}
-                />
-            ))}
-            <text
-                x={OFF_X + 28 + 5 * (CELL + 2) + 2}
-                y={legendY}
-                fontSize="12"
-                className="fill-muted-foreground/50"
+        // Scrolls sideways on a narrow screen rather than shrinking the squares to dots.
+        <div className="overflow-x-auto">
+            <svg
+                viewBox={`0 0 ${width} ${height}`}
+                className="w-full min-w-[640px]"
+                role="img"
+                aria-label={`${contributions.total} contributions in the last year`}
             >
-                more
-            </text>
-        </svg>
+                {monthLabels.map(({ column, label }) => (
+                    <text key={column} x={column * STRIDE} y={10} className="fill-ink-tertiary font-mono text-[9px]">
+                        {label}
+                    </text>
+                ))}
+                {weeks.map((week, column) => (
+                    <g
+                        key={week[0].date}
+                        // Columns sweep in from the oldest week to the newest.
+                        style={{ animationDelay: `${column * 12}ms` }}
+                        className="animate-[fade-in_0.4s_ease-out_both] motion-reduce:animate-none"
+                    >
+                        {week.map(day => (
+                            <rect
+                                key={day.date}
+                                x={column * STRIDE}
+                                y={LABEL_H + utc(day.date).getUTCDay() * STRIDE}
+                                width={CELL}
+                                height={CELL}
+                                rx={2.5}
+                                className={LEVEL_CLASS[day.level] ?? LEVEL_CLASS[0]}
+                            >
+                                <title>
+                                    {`${day.count} ${day.count === 1 ? 'contribution' : 'contributions'} on ${dayFormat.format(utc(day.date))}`}
+                                </title>
+                            </rect>
+                        ))}
+                    </g>
+                ))}
+            </svg>
+        </div>
     )
 }

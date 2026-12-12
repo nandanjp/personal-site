@@ -5,12 +5,14 @@ import { motion, useInView } from 'framer-motion'
 import dynamic from 'next/dynamic'
 import { TechBadge } from './TechBadge'
 import { SITE } from '@/content/site'
-import { SectionLabel, SectionHeading } from '@/components/ui/typography'
-import { MacCard } from '@/components/ui/mac-card'
+import { SectionLabel, SectionHeading } from '@/components/typography'
+import { MacCard } from '@kujoforall/paper-ui'
 
-const PokeballScene = dynamic(() => import('./PokeballScene').then(mod => ({ default: mod.PokeballScene })), {
+// three.js is large and this section sits below the fold, so the viewer loads
+// in its own chunk on the client.
+const ModelViewer = dynamic(() => import('@kujoforall/paper-ui/three').then(mod => ({ default: mod.ModelViewer })), {
     ssr: false,
-    loading: () => null
+    loading: () => <div className="bg-surface-sunken aspect-square" />
 })
 
 const SI_THREEDOTJS =
@@ -40,8 +42,8 @@ export function GraphicsSection() {
     const inView = useInView(ref, { once: true, margin: '-80px' })
 
     return (
-        <section ref={ref} className="border-t py-20 lg:py-28">
-            <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-6 px-4 sm:px-6 md:grid-cols-2 md:gap-10 md:px-8">
+        <section ref={ref} className="py-20 lg:py-28">
+            <div className="page-container grid grid-cols-1 items-center gap-6 md:grid-cols-2 md:gap-10">
                 {/* Canvas */}
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
@@ -49,10 +51,13 @@ export function GraphicsSection() {
                     transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
                     className="order-first lg:order-first"
                 >
-                    <MacCard title={SITE.home.graphics.filename} className="bg-card/40 rounded-xl border shadow-sm">
-                        <div className="h-[260px] sm:h-[300px] md:aspect-square md:h-auto">
-                            <PokeballScene />
-                        </div>
+                    <MacCard title={SITE.home.graphics.filename} className="bg-surface-raised/40 rounded-xl border shadow-sm">
+                        <ModelViewer
+                            src="/models/pokemon-player-room.glb"
+                            alt="A low-poly model of a Pokémon player's bedroom"
+                            ratio="square"
+                            className="rounded-none"
+                        />
                     </MacCard>
                 </motion.div>
 
@@ -72,7 +77,7 @@ export function GraphicsSection() {
                             </span>
                         ))}
                     </SectionHeading>
-                    <div className="text-muted-foreground space-y-3 text-sm leading-relaxed sm:text-base">
+                    <div className="text-ink-secondary space-y-3 text-sm leading-relaxed sm:text-base">
                         {SITE.home.graphics.body.map((paragraph, paragraphIndex) => (
                             <p key={paragraphIndex}>{paragraph}</p>
                         ))}
