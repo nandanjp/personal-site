@@ -25,7 +25,7 @@ export function CtaSection() {
                     <div className="grid shrink-0 grid-cols-1 gap-3 min-[30rem]:grid-cols-2">
                         <a
                             href={`mailto:${SITE.identity.email}`}
-                            className="font-hand border-ink/25 bg-surface-raised/60 hover:bg-surface-raised inline-flex h-12 items-center justify-center rounded-lg border-2 border-dashed px-5 text-lg font-bold rotate-[-1deg] transition-[rotate,translate,background-color] duration-200 ease-out hover:rotate-0 hover:-translate-y-[3px]"
+                            className="font-hand border-ink/25 bg-surface-raised/60 hover:bg-surface-raised inline-flex h-12 items-center justify-center rounded-lg border-2 border-dashed px-5 text-lg font-bold transition-[translate,background-color] duration-200 ease-out hover:-translate-y-[3px]"
                         >
                             {SITE.identity.email}
                         </a>
@@ -33,7 +33,7 @@ export function CtaSection() {
                             href={SITE.identity.githubUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="border-ink/20 text-ink-secondary hover:text-ink inline-flex h-12 items-center justify-center rounded-lg border-2 border-dashed px-5 font-mono text-sm rotate-[0.8deg] transition-[rotate,translate,color] duration-200 ease-out hover:rotate-0 hover:-translate-y-[3px]"
+                            className="border-ink/20 text-ink-secondary hover:text-ink inline-flex h-12 items-center justify-center rounded-lg border-2 border-dashed px-5 font-mono text-sm transition-[translate,color] duration-200 ease-out hover:-translate-y-[3px]"
                         >
                             github/{SITE.identity.github}
                         </a>

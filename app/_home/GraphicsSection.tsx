@@ -56,7 +56,12 @@ export function GraphicsSection() {
                             src="/models/pokemon-player-room.glb"
                             alt="A low-poly model of a Pokémon player's bedroom"
                             ratio="square"
-                            className="rounded-none"
+                            autoRotate
+                            // On a touch screen a drag on the model would be taken by the
+                            // viewer and the page could not be scrolled past it. So there
+                            // the model only turns on its own, and takes touches once it
+                            // is opened full screen, where there is no page to scroll.
+                            className="rounded-none [@media(hover:none)]:[&:not(:fullscreen)_canvas]:pointer-events-none [@media(hover:none)]:[&:not(:fullscreen)>span[aria-hidden]]:hidden"
                         />
                     </MacCard>
                 </motion.div>

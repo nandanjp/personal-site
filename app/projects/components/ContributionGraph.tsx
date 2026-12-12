@@ -40,8 +40,14 @@ export function ContributionGraph({ contributions }: { contributions: Contributi
     })
 
     return (
-        // Scrolls sideways on a narrow screen rather than shrinking the squares to dots.
-        <div className="overflow-x-auto">
+        // Scrolls sideways on a narrow screen rather than shrinking the squares to
+        // dots, and starts at the right, where the recent weeks are.
+        <div
+            className="overflow-x-auto"
+            ref={scroller => {
+                if (scroller) scroller.scrollLeft = scroller.scrollWidth
+            }}
+        >
             <svg
                 viewBox={`0 0 ${width} ${height}`}
                 className="w-full min-w-[640px]"
