@@ -17,11 +17,15 @@ export function formatCompactNumber(n: number): string {
     return String(n)
 }
 
+// A date with no time ("2026-06-05") is parsed as midnight UTC, so it is also
+// written out in UTC. In the viewer's own zone it would read a day early west
+// of Greenwich, and differ from the server's HTML, which breaks hydration.
 export function formatDate(dateStr: string): string {
     return new Date(dateStr).toLocaleDateString('en-US', {
         year: 'numeric',
         month: 'long',
-        day: 'numeric'
+        day: 'numeric',
+        timeZone: 'UTC'
     })
 }
 
