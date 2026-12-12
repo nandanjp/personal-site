@@ -6,9 +6,8 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Icon } from '@/components/Icon'
-import { ThemeToggle } from '@/components/ui/theme-toggle'
-import { Button } from '@/components/ui/button'
-import { MonoText } from '@/components/ui/typography'
+import { Button, ThemeToggle } from '@kujoforall/paper-ui'
+import { MonoText } from '@/components/typography'
 import { SITE } from '@/content/site'
 import { cn } from '@/lib/utils'
 
@@ -53,9 +52,9 @@ function MobileNav() {
                 aria-expanded={open}
                 className="relative flex-col gap-[5px]"
             >
-                <span className={cn('bg-foreground block h-px w-5 origin-center transition-all duration-300', open && 'translate-y-[6px] rotate-45')} />
-                <span className={cn('bg-foreground block h-px w-5 transition-all duration-300', open && 'scale-x-0 opacity-0')} />
-                <span className={cn('bg-foreground block h-px w-5 origin-center transition-all duration-300', open && '-translate-y-[6px] -rotate-45')} />
+                <span className={cn('bg-ink block h-px w-5 origin-center transition-all duration-300', open && 'translate-y-[6px] rotate-45')} />
+                <span className={cn('bg-ink block h-px w-5 transition-all duration-300', open && 'scale-x-0 opacity-0')} />
+                <span className={cn('bg-ink block h-px w-5 origin-center transition-all duration-300', open && '-translate-y-[6px] -rotate-45')} />
             </Button>
 
             {mounted && createPortal(
@@ -70,10 +69,10 @@ function MobileNav() {
                             initial="hidden"
                             animate="visible"
                             exit="hidden"
-                            className="bg-background fixed inset-0 z-[60] flex flex-col"
+                            className="bg-surface fixed inset-0 z-[60] flex flex-col"
                         >
                             {/* Header mirrors the navbar */}
-                            <div className="border-foreground/8 flex h-14 items-center justify-between border-b px-4 sm:px-6">
+                            <div className="border-ink/8 flex h-14 items-center justify-between border-b px-4 sm:px-6">
                                 <Link
                                     href="/"
                                     aria-label="Home"
@@ -89,9 +88,9 @@ function MobileNav() {
                                     aria-label="Close menu"
                                     className="flex-col gap-[5px]"
                                 >
-                                    <span className="bg-foreground block h-px w-5 origin-center translate-y-[6px] rotate-45" />
-                                    <span className="bg-foreground block h-px w-5 opacity-0" />
-                                    <span className="bg-foreground block h-px w-5 origin-center -translate-y-[6px] -rotate-45" />
+                                    <span className="bg-ink block h-px w-5 origin-center translate-y-[6px] rotate-45" />
+                                    <span className="bg-ink block h-px w-5 opacity-0" />
+                                    <span className="bg-ink block h-px w-5 origin-center -translate-y-[6px] -rotate-45" />
                                 </Button>
                             </div>
 
@@ -120,7 +119,7 @@ function MobileNav() {
                                                 </MonoText>
                                                 <span className={cn(
                                                     'font-hand text-5xl font-bold tracking-tight transition-colors duration-200',
-                                                    active ? 'text-primary' : 'group-hover:text-primary'
+                                                    active ? 'text-accent' : 'group-hover:text-accent'
                                                 )}>
                                                     {link.label}
                                                 </span>
@@ -135,20 +134,20 @@ function MobileNav() {
                                 initial={{ opacity: 0 }}
                                 animate={{ opacity: 1 }}
                                 transition={{ delay: 0.32 }}
-                                className="border-foreground/8 flex items-center justify-between border-t px-8 py-6"
+                                className="border-ink/8 flex items-center justify-between border-t px-8 py-6"
                             >
                                 <div className="flex flex-col gap-1">
                                     <a
                                         href={SITE.identity.githubUrl ?? '#'}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="text-muted-foreground hover:text-foreground font-mono text-xs transition-colors"
+                                        className="text-ink-secondary hover:text-ink font-mono text-xs transition-colors"
                                     >
                                         github.com/{SITE.identity.github}
                                     </a>
                                     <a
                                         href={`mailto:${SITE.identity.email}`}
-                                        className="text-muted-foreground hover:text-foreground font-mono text-xs transition-colors"
+                                        className="text-ink-secondary hover:text-ink font-mono text-xs transition-colors"
                                     >
                                         {SITE.identity.email}
                                     </a>
@@ -168,8 +167,8 @@ export function Navbar() {
     const pathname = usePathname()
 
     return (
-        <header className="bg-background/80 border-foreground/8 sticky inset-0 z-50 border-b backdrop-blur-2xl">
-            <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 md:px-8">
+        <header className="bg-surface/80 border-ink/8 sticky inset-0 z-50 border-b backdrop-blur-2xl">
+            <div className="page-container flex h-14 items-center justify-between gap-4">
                 <Link
                     href="/"
                     aria-label="Home"
@@ -188,12 +187,12 @@ export function Navbar() {
                                 className={cn(
                                     'relative rounded-md px-3 py-1.5',
                                     'font-hand text-lg font-bold',
-                                    'hover:bg-accent/40 transition-colors',
+                                    'hover:bg-tint-hover transition-colors',
                                     'after:absolute after:right-3 after:bottom-0.5 after:left-3 after:h-px',
-                                    'after:bg-foreground/50 after:origin-left after:transition-transform',
+                                    'after:bg-ink/50 after:origin-left after:transition-transform',
                                     active
-                                        ? 'text-foreground after:scale-x-100'
-                                        : 'text-muted-foreground/70 hover:text-foreground after:scale-x-0'
+                                        ? 'text-ink after:scale-x-100'
+                                        : 'text-ink-secondary/70 hover:text-ink after:scale-x-0'
                                 )}
                             >
                                 {link.label}

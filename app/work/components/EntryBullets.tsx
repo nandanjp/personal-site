@@ -1,5 +1,5 @@
 import { AccentStyling, type AccentType } from '../shared/styles-config'
-import { BodyText } from '@/components/ui/typography'
+import { BodyText } from '@/components/typography'
 
 interface EntryBulletsProps {
     bullets: readonly string[]

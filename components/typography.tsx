@@ -11,7 +11,7 @@ export function SectionLabel({
         <p
             aria-hidden="true"
             className={cn(
-                'text-muted-foreground font-mono text-xs tracking-widest uppercase',
+                'text-ink-secondary font-mono text-xs tracking-widest uppercase',
                 className
             )}
             {...props}
@@ -27,7 +27,7 @@ export function SubLabel({
     return (
         <p
             className={cn(
-                'text-muted-foreground font-mono text-xs tracking-widest uppercase',
+                'text-ink-secondary font-mono text-xs tracking-widest uppercase',
                 className
             )}
             {...props}
@@ -93,7 +93,7 @@ export function BodyText({
     return (
         <p
             className={cn(
-                'text-muted-foreground text-sm sm:text-base',
+                'text-ink-secondary text-sm sm:text-base',
                 className
             )}
             {...props}
@@ -109,28 +109,7 @@ export function MonoText({
 }: ComponentPropsWithoutRef<'span'>) {
     return (
         <span
-            className={cn('text-muted-foreground font-mono text-xs', className)}
-            {...props}
-        />
-    )
-}
-
-// Empty-state heading — short string like "No photos yet".
-export function EmptyHeading({
-    className,
-    ...props
-}: ComponentPropsWithoutRef<'p'>) {
-    return <p className={cn('text-lg font-medium', className)} {...props} />
-}
-
-// Empty-state body — short string like "Check back soon."
-export function EmptyBody({
-    className,
-    ...props
-}: ComponentPropsWithoutRef<'p'>) {
-    return (
-        <p
-            className={cn('text-muted-foreground text-sm', className)}
+            className={cn('text-ink-secondary font-mono text-xs', className)}
             {...props}
         />
     )

@@ -28,7 +28,7 @@ export default async function BlogPostPage({ params }: Props) {
     if (!post) notFound()
 
     return (
-        <div className="mx-auto w-full max-w-2xl px-6 py-12">
+        <div className="page-container py-12">
             <BlogPost source={post.source} meta={post.meta} />
         </div>
     )

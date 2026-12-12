@@ -31,7 +31,7 @@ export const SITE = {
             status: 'available for work',
             tagline:
                 'Software engineer looking to build scalable, distributed, and useful systems.',
-            building: { project1: 'personal-api', project2: 'this site' },
+            building: { project1: 'triptrack', project2: 'medialogue' },
             cta: { primary: 'View Projects', secondary: 'Read Blog' }
         },
 
@@ -50,21 +50,34 @@ export const SITE = {
         architecture: {
             label: '[03] — architecture',
             heading: 'Homelab Systems Design',
-            body: 'A desktop PC running Ubuntu Server with k3s for Kubernetes workloads. Every service (API, cache, object store, database) runs on bare metal.',
+            body: 'A desktop PC running Ubuntu Server with k3s. Every app is delivered by Argo CD and keeps its data on the same machine, in Postgres or on a local volume.',
             filename: 'systems-design.excalidraw',
             clusterLabel: 'k8s cluster · homelab',
             deploymentsLabel: 'live deployments',
             deployedApps: [
-                { emoji: '🌐', name: 'Personal Site', url: 'nandanjp.io' },
                 {
-                    emoji: '🖼️',
-                    name: 'Vault',
-                    url: 'vault.nandan-hl.dev'
+                    name: 'Personal Site',
+                    url: 'nandanjp.io',
+                    href: 'https://nandanjp.io',
+                    blurb: 'This site. Next.js on Netlify, data from personal-api.'
                 },
                 {
-                    emoji: '🎬',
-                    name: 'Dramalist',
-                    url: 'dramalist.nandan-hl.dev'
+                    name: 'Triptrack',
+                    url: 'triptrack.nandan-hl.dev',
+                    href: 'https://triptrack.nandan-hl.dev',
+                    blurb: 'Itineraries, bookings and group expense settlement.'
+                },
+                {
+                    name: 'Medialogue',
+                    url: 'medialogue.nandan-hl.dev',
+                    href: 'https://medialogue.nandan-hl.dev',
+                    blurb: 'A watchlist with progress and reviews written as documents.'
+                },
+                {
+                    name: 'Vault',
+                    url: 'vault.nandan-hl.dev',
+                    href: 'https://vault.nandan-hl.dev',
+                    blurb: 'A photo library with albums, moods and a public spread.'
                 }
             ]
         },
@@ -144,10 +157,10 @@ export const SITE = {
             {
                 company: 'Whatnot',
                 role: 'Software Engineer Intern',
-                period: '2026 – present',
+                period: 'May 2026 – Aug 2026',
                 rotate: -0.6,
                 bullets: [
-                    'Building ML tooling and infrastructure for the Whatnot platform.'
+                    'Built ML tooling and infrastructure for the Whatnot platform.'
                 ]
             },
             {
@@ -173,25 +186,36 @@ export const SITE = {
         ],
         projects: [
             {
-                name: 'Vault',
-                url: 'https://photos.nandan-hl.dev',
-                tech: 'Go · MinIO · Kafka · Kubernetes',
+                name: 'Triptrack',
+                url: 'https://triptrack.nandan-hl.dev',
+                tech: 'TypeScript · Hono · Drizzle · PostgreSQL · React',
                 rotate: 0.6,
                 bullets: [
-                    'Self-hosted image gallery for photos I take, with preview and transformation support.',
-                    'Processing pipeline built on Kafka and MinIO with no third-party platform needed.',
-                    'Deployed on homelab Kubernetes alongside the rest of my personal infrastructure.'
+                    'Plans a trip, runs it and logs it: day-by-day itineraries, lodging, transit and event bookings, and photos.',
+                    'Splits group expenses per day, booking or entry, then derives balances and a simplified settlement plan.',
+                    'Shared with signed invite links that expire and can be revoked.'
                 ]
             },
             {
-                name: 'Dramalist',
-                url: 'https://sadge-list.nandan-hl.dev',
-                tech: 'Go · PostgreSQL · Redis · Kafka · MinIO',
+                name: 'Medialogue',
+                url: 'https://medialogue.nandan-hl.dev',
+                tech: 'TypeScript · Hono · Drizzle · PostgreSQL · React',
                 rotate: -0.5,
                 bullets: [
-                    'A better MyAnimeList and MyDramalist, built full-stack with strict latency targets.',
-                    'Backend optimized with Redis and Kafka; content delivery tuned for speed.',
-                    'Public frontend for users to curate lists and write AI-assisted reviews.'
+                    'A multi-user catalogue of shows and films, with a watchlist that tracks progress.',
+                    'Reviews are written as rich documents and can be published.',
+                    'Discover, filtered browsing and search over the catalogue, signed in with Google.'
+                ]
+            },
+            {
+                name: 'Vault',
+                url: 'https://vault.nandan-hl.dev',
+                tech: 'TypeScript · Hono · SQLite · sharp · React',
+                rotate: 0.4,
+                bullets: [
+                    'A personal photo library: batch-upload camera JPEGs, browse them fast, and group them into albums and moods.',
+                    'Content-addressed storage with a resumable per-photo pipeline for thumbnails, display copies and EXIF.',
+                    'All three apps run on my k3s homelab and deploy through Argo CD.'
                 ]
             }
         ]

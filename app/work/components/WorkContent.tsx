@@ -3,8 +3,8 @@
 import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
 import { SITE } from '@/content/site'
-import { BodyText, CardHeading } from '@/components/ui/typography'
-import { MacWindowHeader } from '@/components/ui/mac-card'
+import { BodyText, CardHeading } from '@/components/typography'
+import { MacWindowHeader } from '@kujoforall/paper-ui'
 import { cn } from '@/lib/utils'
 import { WorkEntryCard } from './WorkEntryCard'
 import { ProjectEntryCard } from './ProjectEntryCard'
@@ -39,12 +39,12 @@ export function WorkContent() {
     return (
         <div
             ref={ref}
-            className="bg-card/30 border-foreground/20 overflow-hidden rounded-2xl border border-dashed shadow-sm"
+            className="bg-surface-raised/30 border-ink/20 overflow-hidden rounded-2xl border border-dashed shadow-sm"
         >
             {/* Mac chrome */}
             <MacWindowHeader
                 title={SITE.work.filename}
-                className="bg-muted/20 border-foreground/15 border-dashed"
+                className="bg-surface-sunken/20 border-ink/15 border-dashed"
             />
 
             <div className="relative">
@@ -85,7 +85,7 @@ export function WorkContent() {
                                 cx="1"
                                 cy="1"
                                 r="1"
-                                className="fill-foreground"
+                                className="fill-ink"
                                 opacity="0.07"
                             />
                         </pattern>
@@ -108,21 +108,28 @@ export function WorkContent() {
                         </BodyText>
                     </motion.div>
 
-                    <SectionDivider
-                        label={SITE.work.experienceLabel}
-                        accentType="sky"
-                    />
-                    {SITE.work.entries.map((entry, i) => (
-                        <WorkEntryCard key={entry.company} entry={entry} index={i} />
-                    ))}
+                    {/* Experience and projects sit side by side once there is room. */}
+                    <div className="grid grid-cols-1 lg:grid-cols-2 lg:gap-x-12">
+                        <div className="min-w-0">
+                            <SectionDivider
+                                label={SITE.work.experienceLabel}
+                                accentType="sky"
+                            />
+                            {SITE.work.entries.map((entry, i) => (
+                                <WorkEntryCard key={entry.company} entry={entry} index={i} />
+                            ))}
 
-                    <SectionDivider
-                        label={SITE.work.projectsLabel}
-                        accentType="violet"
-                    />
-                    {SITE.work.projects.map((entry, i) => (
-                        <ProjectEntryCard key={entry.name} entry={entry} index={i} />
-                    ))}
+                        </div>
+                        <div className="min-w-0">
+                            <SectionDivider
+                                label={SITE.work.projectsLabel}
+                                accentType="violet"
+                            />
+                            {SITE.work.projects.map((entry, i) => (
+                                <ProjectEntryCard key={entry.name} entry={entry} index={i} />
+                            ))}
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>

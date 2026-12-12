@@ -5,9 +5,9 @@ import { motion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 import type { BlogPost } from '@/lib/blog'
 import { formatDate } from '@/lib/utils'
-import { CardHeading, MonoText } from '@/components/ui/typography'
+import { CardHeading, MonoText } from '@/components/typography'
 import { cn } from '@/lib/utils'
-import { MacWindowHeader } from '@/components/ui/mac-card'
+import { MacWindowHeader } from '@kujoforall/paper-ui'
 import type { CSSProperties } from 'react'
 
 const THEMES = [
@@ -94,7 +94,7 @@ export function BlogCard({ post, index }: BlogCardProps) {
                             {post.meta.tags.slice(0, 4).map(tag => (
                                 <span
                                     key={tag}
-                                    className="bg-background/40 border-foreground/10 text-muted-foreground/60 rounded border px-1.5 py-0.5 font-mono text-xs"
+                                    className="bg-surface/40 border-ink/10 text-ink-secondary/60 rounded border px-1.5 py-0.5 font-mono text-xs"
                                 >
                                     #{tag}
                                 </span>
@@ -102,24 +102,24 @@ export function BlogCard({ post, index }: BlogCardProps) {
                         </div>
                     )}
 
-                    <CardHeading className="group-hover:text-primary mb-4 transition-colors">
+                    <CardHeading className="group-hover:text-accent mb-4 transition-colors">
                         {post.meta.title}
                     </CardHeading>
 
                     {post.meta.summary && (
-                        <div className="bg-background/50 border-foreground/10 relative mb-4 overflow-hidden rounded-lg border px-3.5 py-3">
+                        <div className="bg-surface/50 border-ink/10 relative mb-4 overflow-hidden rounded-lg border px-3.5 py-3">
                             <MonoText className="line-clamp-3 leading-relaxed">
                                 {post.meta.summary}
                             </MonoText>
-                            <div className="from-background/60 pointer-events-none absolute inset-x-0 bottom-0 h-6 bg-gradient-to-t to-transparent" />
+                            <div className="from-surface/60 pointer-events-none absolute inset-x-0 bottom-0 h-6 bg-gradient-to-t to-transparent" />
                         </div>
                     )}
 
-                    <div className="text-muted-foreground/60 flex items-center gap-2 font-mono text-xs">
+                    <div className="text-ink-secondary/60 flex items-center gap-2 font-mono text-xs">
                         <span>{formatDate(post.meta.date)}</span>
-                        <span className="text-muted-foreground/30">·</span>
+                        <span className="text-ink-secondary/30">·</span>
                         <span>{post.readingTime} min read</span>
-                        <ArrowRight className="text-muted-foreground ml-auto size-3.5 transition-transform group-hover:translate-x-0.5" />
+                        <ArrowRight className="text-ink-secondary ml-auto size-3.5 transition-transform group-hover:translate-x-0.5" />
                     </div>
                 </div>
             </Link>

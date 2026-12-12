@@ -1,10 +1,10 @@
 'use client'
 
 import { useRef } from 'react'
-import { CopyButton } from './CopyButton'
+import { CopyButton } from '@kujoforall/paper-ui'
 import type { ComponentPropsWithoutRef } from 'react'
 import { cn } from '@/lib/utils'
-import { MonoText } from '@/components/ui/typography'
+import { MonoText } from '@/components/typography'
 
 interface MdxCodeBlockProps extends ComponentPropsWithoutRef<'pre'> {
     'data-language'?: string
@@ -35,13 +35,13 @@ export function MdxCodeBlock({
     return (
         <div
             data-theme={theme}
-            className="not-prose border-border my-6 rounded-xl border bg-[#f6f8fa] shadow-sm dark:bg-[#0d1117]"
+            className="not-prose border-hairline my-6 rounded-xl border bg-[#f6f8fa] shadow-sm dark:bg-[#0d1117]"
         >
-            <div className="border-border/50 relative flex items-center justify-between border-b bg-black/5 px-4 py-2 dark:bg-white/3">
+            <div className="border-hairline/50 relative flex items-center justify-between border-b bg-black/5 px-4 py-2 dark:bg-white/3">
                 <MonoText className="tracking-wider uppercase">
                     {language ?? 'code'}
                 </MonoText>
-                <CopyButton getText={getCode} />
+                <CopyButton value={getCode} label="Copy code" variant="ghost" size="icon-sm" />
             </div>
             <pre
                 ref={preRef}
