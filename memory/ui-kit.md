@@ -22,3 +22,14 @@ tokens in `:root` and `.dark`: slate ink, cyan accent, dark terminal surfaces, a
 - `buttonVariants()` is a client export: a server component uses `<Button asChild>`.
 - The kit's `ThemeToggle` needs `ThemeProvider` and `TooltipProvider`, both mounted in
   `components/providers/provider.tsx`. The before-paint script is `themeInitScript()`.
+
+**The navbar is the site's own** (`components/Navbar.tsx`), with handwritten
+links. The owner tried the kit's `TopBarShell` on 2026-12-12 and preferred the
+old menu's character, keeping only the kit's menu icon and slide-in: the phone
+menu is the kit's `Sheet` at full width, holding the logo, the large numbered
+links and the contact footer.
+
+**Touch screens:** anything revealed on hover is also shown under
+`@media (hover: none)`, and the home page's `ModelViewer` ignores touches
+unless it is full screen, because a drag on it would otherwise stop the page
+scrolling.

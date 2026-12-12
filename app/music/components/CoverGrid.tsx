@@ -28,14 +28,14 @@ export function CoverGrid({ tracks, preview }: { tracks: Track[]; preview: Previ
                         >
                             <AlbumArt url={track.album_art_url} alt="" size={200} />
                         </a>
-                        {/* Shown on hover, and kept in view while its preview plays. */}
+                        {/* Shown on hover, always on a touch screen, and kept in view while its preview plays. */}
                         <PreviewButton
                             track={track}
                             preview={preview}
                             className={
                                 preview.playing === track.id
                                     ? 'absolute bottom-2 left-2'
-                                    : 'bg-on-media-strong text-on-media-ink hover:bg-on-media-strong hover:text-on-media-ink absolute bottom-2 left-2 opacity-0 group-hover:opacity-100 focus-visible:opacity-100'
+                                    : 'bg-on-media-strong text-on-media-ink hover:bg-on-media-strong hover:text-on-media-ink absolute bottom-2 left-2 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 [@media(hover:none)]:opacity-100'
                             }
                         />
                         <span

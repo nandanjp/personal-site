@@ -105,16 +105,21 @@ code[data-theme*=" "] span {
   color: var(--shiki-dark);
 }
 /* The one page width. Every route, the navbar and the footer sit in this
-   column, so edges line up from page to page. */
+   column, so edges line up from page to page. 74rem less the widest gutters
+   leaves 68rem of content. */
+@theme {
+    --container-wide: 74rem;
+}
+
 @utility page-container {
     margin-inline: auto;
     width: 100%;
-    max-width: var(--container-6xl);
-    padding-inline: --spacing(4);
-    @variant sm {
-        padding-inline: --spacing(6);
-    }
-    @variant md {
+    max-width: var(--container-wide);
+    padding-inline: --spacing(5);
+    @media (width >= 36rem) {
         padding-inline: --spacing(8);
+    }
+    @media (width >= 56rem) {
+        padding-inline: --spacing(12);
     }
 }

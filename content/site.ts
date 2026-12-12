@@ -150,7 +150,9 @@ export const SITE = {
         sub: 'A few places I have worked and things I have built.',
         filename: 'resume.excalidraw',
         resumeName: 'Nandan Patel',
-        resumeBio: '21 · University of Waterloo',
+        // Age is worked out from this, so it never needs editing.
+        birthYear: 2004,
+        resumeSchool: 'University of Waterloo',
         experienceLabel: 'Work Experience',
         projectsLabel: 'Projects',
         entries: [

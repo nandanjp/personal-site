@@ -5,7 +5,7 @@ import { SITE } from '@/content/site'
 
 export function Footer() {
     return (
-        <footer className="bg-surface/80 mt-auto border-t">
+        <footer className="mt-auto border-t">
             <div className="page-container py-10">
                 <div className="flex flex-col gap-8 sm:flex-row sm:items-start sm:justify-between">
                     {/* Brand */}
@@ -16,7 +16,7 @@ export function Footer() {
                                 {SITE.identity.name}
                             </span>
                         </div>
-                        <p className="text-ink-secondary whitespace-nowrap text-xs">
+                        <p className="text-ink-secondary text-xs">
                             {SITE.footer.tagline}
                         </p>
                     </div>
@@ -34,7 +34,7 @@ export function Footer() {
                                 </Link>
                             ))}
                         </nav>
-                        <div className="flex items-center">
+                        <div className="-ml-4 flex items-center sm:ml-0 sm:-mr-4">
                             {SITE.identity.githubUrl && (
                                 <a
                                     href={SITE.identity.githubUrl}

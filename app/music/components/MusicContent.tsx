@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import {
+    Avatar,
     EmptyState,
     ErrorState,
     Pagination,
@@ -12,6 +13,7 @@ import {
 } from '@kujoforall/paper-ui'
 import { ArrowUpRight, LayoutGrid, List, X } from 'lucide-react'
 import { api } from '@/lib/api'
+import { netlifyImageSrc } from '@/lib/netlify-image-loader'
 import { SubLabel } from '@/components/typography'
 import { AlbumArt } from './AlbumArt'
 import { CoverGrid } from './CoverGrid'
@@ -110,7 +112,7 @@ export function MusicContent() {
                     <SubLabel>all artists · {everyArtist.length}</SubLabel>
                     {/* A name narrows the list to that artist; the arrow opens Spotify. */}
                     <ul className="flex flex-col">
-                        {everyArtist.map(({ artist: name, count: tracksBy, url }) => {
+                        {everyArtist.map(({ artist: name, count: tracksBy, imageUrl, url }) => {
                             const active = artist === name
                             return (
                                 <li
@@ -124,8 +126,14 @@ export function MusicContent() {
                                         type="button"
                                         aria-pressed={active}
                                         onClick={() => narrowTo(active ? null : name)}
-                                        className="rounded-control flex min-w-0 flex-1 items-baseline gap-3 px-2 py-1.5 text-left text-sm"
+                                        className="rounded-control flex min-w-0 flex-1 items-center gap-3 px-2 py-1.5 text-left text-sm"
                                     >
+                                        <Avatar
+                                            name={name}
+                                            src={imageUrl ? netlifyImageSrc(imageUrl, 64, 60) : null}
+                                            size="sm"
+                                            decorative
+                                        />
                                         <span className={cn('min-w-0 flex-1 truncate', active && 'text-accent-text')}>
                                             {name}
                                         </span>
@@ -136,7 +144,7 @@ export function MusicContent() {
                                     <ExternalLink
                                         href={url}
                                         aria-label={`${name} on Spotify`}
-                                        className="text-ink-tertiary hover:text-ink rounded-control mr-1 flex size-7 shrink-0 items-center justify-center opacity-0 transition-[opacity,color] group-hover:opacity-100 focus-visible:opacity-100"
+                                        className="text-ink-tertiary hover:text-ink rounded-control mr-1 flex size-7 shrink-0 items-center justify-center opacity-0 transition-[opacity,color] group-hover:opacity-100 focus-visible:opacity-100 [@media(hover:none)]:opacity-100"
                                     >
                                         <ArrowUpRight className="size-3.5" />
                                     </ExternalLink>

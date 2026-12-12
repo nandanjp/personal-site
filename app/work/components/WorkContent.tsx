@@ -103,8 +103,9 @@ export function WorkContent() {
                         <h1 className="font-hand bg-linear-to-r from-sky-500 to-violet-500 bg-clip-text text-6xl leading-none font-bold tracking-tight text-transparent sm:text-7xl">
                             {SITE.work.resumeName}
                         </h1>
-                        <BodyText className="font-hand mt-2 text-xl">
-                            {SITE.work.resumeBio}
+                        {/* The year can roll over between the build and a visit. */}
+                        <BodyText className="font-hand mt-2 text-xl" suppressHydrationWarning>
+                            {new Date().getFullYear() - SITE.work.birthYear} · {SITE.work.resumeSchool}
                         </BodyText>
                     </motion.div>
 
