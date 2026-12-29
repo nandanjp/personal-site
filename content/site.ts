@@ -57,8 +57,8 @@ export const SITE = {
             deployedApps: [
                 {
                     name: 'Personal Site',
-                    url: 'nandanjp.io',
-                    href: 'https://nandanjp.io',
+                    url: 'nandan-hl.dev',
+                    href: 'https://nandan-hl.dev',
                     blurb: 'This site. Next.js on Netlify, data from personal-api.'
                 },
                 {
